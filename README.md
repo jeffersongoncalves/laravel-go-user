@@ -55,7 +55,7 @@ user.CachedCount(ctx)                   // cached for a day under "users_count"
 
 ## Errors
 
-Every database call returns an `error`; lookups return `nil` (not an error) when nothing matches. Differences from the PHP package: there is no separate `Admin` model (store a role on the user and check it in an ability), and the provider is `ActiveUsers` on the app's `Users` option instead of a guard config.
+Every database call returns an `error`; lookups return `nil` (not an error) when nothing matches. Differences from the PHP package: the provider is `ActiveUsers` on the app's `Users` option instead of a guard config. For a separate admin login see [laravel-go-admin](https://github.com/jeffersongoncalves/laravel-go-admin).
 
 ## Testing
 
