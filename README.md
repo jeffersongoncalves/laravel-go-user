@@ -2,6 +2,10 @@
 
 # Laravel Go User
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-user?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-user/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-user/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-user/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-user?style=flat-square)](LICENSE.md)
+
 A ready-made `User` model for [Laravel for Go](https://go.laravel.com): the `users` table the jeffersongoncalves starter kits share (status, profile columns, custom fields), a users provider that keeps inactive users out, and a cached user count kept fresh on create and delete.
 
 Go port of [jeffersongoncalves/laravel-user](https://github.com/jeffersongoncalves/laravel-user).
