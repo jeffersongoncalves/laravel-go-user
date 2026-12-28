@@ -6,6 +6,7 @@ package user
 
 import (
 	"context"
+	"strconv"
 	"time"
 
 	laravel "go.laravel.com"
@@ -67,7 +68,24 @@ func Active() *model.Builder[User] { return model.Query[User]().WhereEq("status"
 func (u *User) IsActive() bool { return u.Status }
 
 // HasVerifiedEmail reports whether the email is verified.
-func (u *User) HasVerifiedEmail() bool { return u.EmailVerifiedAt != nil }
+func (u User) HasVerifiedEmail() bool { return u.EmailVerifiedAt != nil }
+
+// EmailForVerification makes User an auth.MustVerifyEmail, with HasVerifiedEmail.
+func (u User) EmailForVerification() string { return u.Email }
+
+// AuthIdentifier, AuthPassword and AuthRememberToken make User an auth.Authenticatable (value
+// receivers: pointers don't satisfy it). AuthIdentifier keeps fmt.Sprint(ID), so existing
+// sessions and remember cookies still match.
+func (u User) AuthIdentifier() string { return strconv.FormatInt(u.ID, 10) }
+
+func (u User) AuthPassword() string { return u.Password }
+
+func (u User) AuthRememberToken() string {
+	if u.RememberToken == nil {
+		return ""
+	}
+	return *u.RememberToken
+}
 
 // MarkEmailAsVerified stores the verification time.
 func (u *User) MarkEmailAsVerified(ctx context.Context) error {
